@@ -27,3 +27,20 @@ This repository will consume the versioned JobIntent / TaskRequest contract, dec
 ## Bootstrap CI status
 
 The Ubuntu 24.04 workflow validates the repository baseline and emits a short-lived CI execution receipt. A passing hosted CI run proves only that repository validation executed; it does not prove that a production CPU worker, registry, or dispatcher is deployed.
+
+## SYMBIOTYC Cloud — Documentation & Integration
+
+### Canonical Documentation
+- [Public API Wiki](https://github.com/SYMBIOTYC/CLOUD)
+- [Public Site](https://symbiotyc.github.io/CLOUD/) — target URL; live publication not verified — target URL; live publication not verified
+
+### Component Documentation
+- Sector: Compute Infrastructure / Worker Runtime
+- [Sector Wiki] (private Cloud Wiki; access-controlled)
+- [Component Wiki] (private Cloud Wiki; access-controlled)
+
+### Ownership
+- Platform architecture: private Cloud Wiki
+- Public API contracts and catalogs: SYMBIOTYC/CLOUD
+- Component implementation: this repository
+- Cross-project inventory and relationships: SYMBIOTYC/Ecosystem-Registry
