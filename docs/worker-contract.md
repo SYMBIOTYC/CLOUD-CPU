@@ -32,3 +32,7 @@ The schema is deployed and its constraints were verified with live D1 negative p
 
 Migration 0002 adds a per-worker credential table that stores SHA-256 hashes, not raw tokens, and permits one active credential per worker. No credentials are issued yet; worker heartbeat authentication remains a required implementation step.
 
+## Authentication foundation
+
+CLOUD-COMPUTE now contains tested helpers for strict GitHub Actions OIDC verification and per-worker token generation/hash verification. These helpers are not yet integrated into the deployed Control Plane. Worker registration, heartbeat and credential-rotation endpoints remain pending; no credentials have been issued.
+
