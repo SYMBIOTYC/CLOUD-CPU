@@ -28,3 +28,7 @@ The first additive registry schema now exists in the Cloudflare D1 database boun
 
 The schema is deployed and its constraints were verified with live D1 negative probes. This does not yet provide a worker-facing API, heartbeat receiver, lease renewal endpoint or production CPU worker. The CPU worker remains unprovisioned until the API and worker authentication model are implemented and tested.
 
+## Worker identity credentials
+
+Migration 0002 adds a per-worker credential table that stores SHA-256 hashes, not raw tokens, and permits one active credential per worker. No credentials are issued yet; worker heartbeat authentication remains a required implementation step.
+
