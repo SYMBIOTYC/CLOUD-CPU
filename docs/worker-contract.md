@@ -17,3 +17,14 @@ Accept only versioned JobIntent/TaskRequest payloads. Validate schema, size, tim
 
 ## Current status
 The bootstrap CI workflow is repository validation only. No production CPU worker, registry, dispatcher or job API is claimed as deployed.
+
+## Registry persistence
+
+The first additive registry schema now exists in the Cloudflare D1 database bound to the Control Plane:
+- worker identity and state in `compute_workers`;
+- capability membership in `compute_worker_capabilities`;
+- lease lifecycle in `compute_worker_leases`;
+- append-only lifecycle evidence in `compute_worker_events`.
+
+The schema is deployed and its constraints were verified with live D1 negative probes. This does not yet provide a worker-facing API, heartbeat receiver, lease renewal endpoint or production CPU worker. The CPU worker remains unprovisioned until the API and worker authentication model are implemented and tested.
+
