@@ -44,3 +44,12 @@ The Ubuntu 24.04 workflow validates the repository baseline and emits a short-li
 - Public API contracts and catalogs: SYMBIOTYC/CLOUD
 - Component implementation: this repository
 - Cross-project inventory and relationships: SYMBIOTYC/Ecosystem-Registry
+
+
+## Worker Registry and persistent Ubuntu boundary
+
+The Cloud-Compute Worker Registry now has production registration, heartbeat, host-presence lease and credential-rotation support (D1 migration 0005, Cloudflare Worker v12). The production E2E [#53126100175](https://github.com/SYMBIOTYC/CLOUD-COMPUTE/actions/runs/53126100175) validated host registration, 120-second host presence, fencing and key rotation.
+
+Persistent user-facing Ubuntu servers/desktops use [SYMBIOTYC/UBUNTU-TIME](https://github.com/SYMBIOTYC/UBUNTU-TIME), not a disposable CI Runner. Worker presence expiry blocks new assignments only; it must not stop existing user workloads. [UBUNTU-RUNNER](https://github.com/SYMBIOTYC/UBUNTU-RUNNER) stays disposable.
+
+This repository remains a CPU worker bootstrap contract: no production CPU worker pool or scheduler is currently provisioned. No Ubuntu host is enrolled yet.
