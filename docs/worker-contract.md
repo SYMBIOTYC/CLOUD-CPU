@@ -36,3 +36,17 @@ Migration 0002 adds a per-worker credential table that stores SHA-256 hashes, no
 
 CLOUD-COMPUTE now contains tested helpers for strict GitHub Actions OIDC verification and per-worker token generation/hash verification. These helpers are not yet integrated into the deployed Control Plane. Worker registration, heartbeat and credential-rotation endpoints remain pending; no credentials have been issued.
 
+
+
+## Host presence and Runner separation
+
+Cloud-Compute Worker Registry production now stores host boot ID, monotonic heartbeat sequence, agent version, bounded health and a 120-second host-presence expiry. [UBUNTU-TIME](https://github.com/SYMBIOTYC/UBUNTU-TIME) sends host heartbeats every 30 seconds and stages credential renewal at day 20 of the 30-day credential lifetime.
+
+The host-presence lease is separate from a per-job compute lease:
+- expired host presence prevents new compute jobs being assigned;
+- it does not stop, restart or replace the host OS, user desktop, databases, containers or integrations;
+- Runner lifecycle is independent from persistent host lifecycle.
+
+[UBUNTU-RUNNER](https://github.com/SYMBIOTYC/UBUNTU-RUNNER) uses disposable GitHub-hosted VMs for CI and administrative work only. Do not register these ephemeral jobs as the user's persistent VPS.
+
+The Registry API and D1 migration 0005 are deployed; production E2E #53126100175 passed. A real persistent Ubuntu host and CPU worker pool are still not provisioned or enrolled.
